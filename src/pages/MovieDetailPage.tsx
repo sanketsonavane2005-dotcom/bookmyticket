@@ -6,7 +6,6 @@ import {
   Clock,
   MapPin,
   Play,
-  Star,
   Users,
   Smartphone,
   Popcorn,
@@ -52,7 +51,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="font-display text-2xl font-bold text-white">Movie not found</h2>
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#E11D48] hover:underline">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:underline">
           <ArrowLeft className="w-4 h-4" /> Back to Now Showing
         </Link>
       </div>
@@ -66,10 +65,10 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
         <div
           className="absolute inset-0 opacity-45 pointer-events-none"
           style={{
-            background: `radial-gradient(circle at 78% 25%, ${movie.posterTheme.glow}44 0%, transparent 50%), radial-gradient(circle at 22% 70%, ${movie.posterTheme.secondary}55 0%, transparent 55%), linear-gradient(120deg, ${movie.posterTheme.primary} 0%, #0B0F19 100%)`,
+            background: `radial-gradient(circle at 78% 25%, ${movie.posterTheme.glow}22 0%, transparent 50%), radial-gradient(circle at 22% 70%, ${movie.posterTheme.secondary}33 0%, transparent 55%), linear-gradient(120deg, ${movie.posterTheme.primary} 0%, #09090B 100%)`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/60 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
           <Link
@@ -86,15 +85,14 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
 
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/35 text-amber-300 text-xs font-bold backdrop-blur-md">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold backdrop-blur-md">
                   {movie.rating}/10 • {movie.votes} votes
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-medium text-slate-200">
                   {movie.certificate}
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs text-slate-200">
-                  <Clock className="w-3.5 h-3.5 text-[#E11D48]" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-zinc-200">
+                  <Clock className="w-3.5 h-3.5 text-zinc-300" />
                   {movie.duration}
                 </span>
               </div>
@@ -103,7 +101,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
                 <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
                   {movie.title}
                 </h1>
-                <p className="text-sm sm:text-base text-rose-300/95 mt-1.5 font-medium">{movie.tagline}</p>
+                <p className="text-sm sm:text-base text-zinc-400 mt-1.5 font-medium">{movie.tagline}</p>
               </div>
 
               <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-3xl">
@@ -114,7 +112,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
                 {movie.formats.map((f) => (
                   <span
                     key={f}
-                    className="px-3 py-1 rounded-lg bg-[#E11D48]/20 border border-[#E11D48]/40 text-xs font-semibold text-rose-200"
+                    className="px-3 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200"
                   >
                     {f}
                   </span>
@@ -172,7 +170,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#E11D48]" />
+            <Calendar className="w-5 h-5 text-zinc-300" />
             <h2 className="font-display text-xl font-bold text-white">Select Date &amp; Theater ({city})</h2>
           </div>
 
@@ -197,8 +195,8 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
                   onClick={() => setSelectedDateOffset(tab.offset)}
                   className={`min-w-[80px] px-4 py-2.5 rounded-2xl border text-center transition-all ${
                     active
-                      ? 'bg-[#E11D48] border-[#E11D48] text-white shadow-lg shadow-[#E11D48]/25'
-                      : 'bg-white/[0.03] border-white/10 text-slate-300 hover:border-white/25'
+                      ? 'bg-zinc-100 border-white text-zinc-950 shadow-lg'
+                      : 'bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-zinc-600'
                   }`}
                 >
                   <div className="text-[10px] font-bold tracking-wider opacity-85">{tab.dayName}</div>
@@ -235,8 +233,8 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ city }) => {
             >
               <div className="space-y-2">
                 <h3 className="font-display text-lg font-bold text-white">{theater.name}</h3>
-                <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#E11D48]" />
+                <p className="text-xs text-zinc-400 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-zinc-300" />
                   {theater.area}
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-0.5 text-[11px] text-slate-400">

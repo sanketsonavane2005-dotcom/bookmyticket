@@ -27,7 +27,7 @@ export const MyTicketsPage: React.FC = () => {
           <p className="text-slate-300 font-medium">You haven&apos;t booked any tickets yet.</p>
           <Link
             to="/"
-            className="inline-block px-5 py-2.5 rounded-xl bg-[#E11D48] hover:bg-rose-500 text-white text-xs font-semibold"
+            className="inline-block px-5 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold"
           >
             Browse Now Showing
           </Link>
@@ -41,7 +41,7 @@ export const MyTicketsPage: React.FC = () => {
               <Link
                 key={b.bookingId}
                 to={`/ticket/${b.bookingId}`}
-                className="block rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#E11D48]/50 p-5 transition-all"
+                className="block rounded-2xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-500 p-5 transition-all"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
@@ -59,7 +59,7 @@ export const MyTicketsPage: React.FC = () => {
                     </div>
                     <h2 className="font-display text-lg font-bold text-white">{movie?.title ?? b.movieId}</h2>
                     <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#E11D48]" />
+                      <Calendar className="w-3.5 h-3.5 text-zinc-300" />
                       {theater?.name} • {b.dateLabel} • {b.time}
                     </p>
                   </div>

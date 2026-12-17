@@ -12,7 +12,6 @@ import {
   Plus,
   Printer,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { MOVIES, SNACK_COMBOS, THEATERS } from '../data/movies';
 import { BookingRecord } from '../types';
@@ -44,7 +43,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="font-display text-2xl font-bold text-white">Booking not found</h2>
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#E11D48] hover:underline">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:underline">
           <ArrowLeft className="w-4 h-4" /> Back to Movies
         </Link>
       </div>
@@ -90,7 +89,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
 
   const handleDownloadTicket = () => {
     const content = [
-      'CINEVISTA E-TICKET',
+      'BOOKMYTICKET E-TICKET',
       `Booking ID: ${booking.bookingId}`,
       `Movie: ${movie?.title ?? booking.movieId} (${booking.format}, ${booking.language})`,
       `Theater: ${theater?.name ?? booking.theaterId}, ${booking.city}`,
@@ -104,7 +103,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `CineVista-${booking.bookingId}.txt`;
+    a.download = `BookMyTicket-${booking.bookingId}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -134,7 +133,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="font-display text-xl font-bold text-white flex items-center gap-2">
-                  <Coffee className="w-5 h-5 text-[#E11D48]" /> Grab a Bite!
+                  <Coffee className="w-5 h-5 text-zinc-300" /> Grab a Bite!
                 </h1>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Pre-order snacks and skip the interval queue.
@@ -171,7 +170,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
                         <button
                           type="button"
                           onClick={() => updateSnack(combo.id, 1)}
-                          className="px-3.5 py-1.5 rounded-lg bg-[#E11D48]/15 border border-[#E11D48]/40 hover:bg-[#E11D48] text-rose-200 hover:text-white text-xs font-semibold transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg bg-zinc-800 border border-zinc-600 hover:bg-zinc-100 text-zinc-200 hover:text-zinc-950 text-xs font-semibold transition-colors"
                         >
                           Add
                         </button>
@@ -204,9 +203,9 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
           </section>
 
           {/* Right: Order Summary & Instant Pay */}
-          <aside className="rounded-2xl border border-white/10 bg-[#0F172A]/90 p-5 sm:p-6 space-y-5 sticky top-20">
-            <div className="space-y-1 border-b border-white/10 pb-4">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E11D48]">
+          <aside className="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-5 sm:p-6 space-y-5 sticky top-20">
+            <div className="space-y-1 border-b border-zinc-800 pb-4">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Booking Summary
               </span>
               <h2 className="font-display text-lg font-bold text-white">{movie?.title}</h2>
@@ -252,7 +251,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
               type="button"
               disabled={processing}
               onClick={handleConfirmPayment}
-              className="w-full py-3.5 rounded-xl bg-[#E11D48] hover:bg-rose-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#E11D48]/30 transition-all disabled:opacity-60"
+              className="w-full py-3.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition-all disabled:opacity-60"
             >
               <CreditCard className="w-4 h-4" />
               {processing ? 'Confirming Seats...' : `Pay ₹${grandTotal} & Confirm Ticket`}
@@ -290,7 +289,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E11D48] hover:bg-rose-500 text-xs font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-white text-xs font-semibold text-zinc-950 transition-colors"
           >
             <Printer className="w-3.5 h-3.5" /> Print E-Ticket
           </button>
@@ -306,7 +305,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
       </div>
 
       {/* Printable E-Ticket Card */}
-      <article className="rounded-3xl overflow-hidden border border-white/15 bg-[#0F172A] shadow-2xl">
+      <article className="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-950 shadow-2xl">
         <div className="grid sm:grid-cols-[190px_1fr]">
           {/* Poster Strip */}
           {movie && (
@@ -319,8 +318,8 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
           <div className="p-6 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E11D48]">
-                  CineVista M-Ticket
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                  BookMyTicket M-Ticket
                 </span>
                 <h1 className="font-display text-2xl font-bold text-white mt-0.5">
                   {movie?.title ?? booking.movieId}
@@ -330,7 +329,7 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
                 </p>
               </div>
               <div className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-xs font-bold text-emerald-300 flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> {booking.avgViewScore}% View Score
+                <Eye className="w-3 h-3" /> {booking.avgViewScore}% View Score
               </div>
             </div>
 
@@ -346,8 +345,8 @@ export const TicketPage: React.FC<TicketPageProps> = ({ onBookingsChange }) => {
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block">Seats ({booking.seats.length})</span>
-                <span className="font-bold text-rose-300 text-sm">
+                <span className="text-zinc-400 block">Seats ({booking.seats.length})</span>
+                <span className="font-bold text-zinc-100 text-sm">
                   {booking.seats.map((s) => s.id).join(', ')}
                 </span>
               </div>

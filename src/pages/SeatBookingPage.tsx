@@ -6,11 +6,13 @@ import {
   Film,
   Lightbulb,
   Ticket,
-  Sparkles,
   AlertCircle,
+  Eye,
+  Glasses,
+  Monitor,
 } from 'lucide-react';
 import { getDateTabs, getShowtimeById, MOVIES, THEATERS } from '../data/movies';
-import { SeatCoordinate } from '../types';
+import { ScreenType, SeatCoordinate } from '../types';
 import {
   calculateSeatPov,
   generateSeatGrid,
@@ -54,6 +56,9 @@ export const SeatBookingPage: React.FC = () => {
   const [selectedSeats, setSelectedSeats] = useState<SeatCoordinate[]>([]);
   const [activePovSeat, setActivePovSeat] = useState<SeatCoordinate>(defaultSeat);
   const [lightsOn, setLightsOn] = useState(false);
+  const [screenType, setScreenType] = useState<ScreenType>(() =>
+    showtime?.format.includes('3D') ? '3d' : 'regular'
+  );
   const [compareMode, setCompareMode] = useState(false);
   const [compareSlot, setCompareSlot] = useState<'A' | 'B'>('A');
   const [compareSeatIds, setCompareSeatIds] = useState<[string, string]>(['B4', 'F7']);
@@ -63,7 +68,7 @@ export const SeatBookingPage: React.FC = () => {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="font-display text-2xl font-bold text-white">Showtime not found</h2>
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#E11D48] hover:underline">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:underline">
           <ArrowLeft className="w-4 h-4" /> Back to Movies
         </Link>
       </div>
@@ -152,7 +157,7 @@ export const SeatBookingPage: React.FC = () => {
           </Link>
           <h1 className="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
             {movie.title}
-            <span className="px-2 py-0.5 rounded bg-[#E11D48]/15 border border-[#E11D48]/30 text-xs text-rose-300">
+            <span className="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">
               {showtime.format}
             </span>
           </h1>
@@ -163,12 +168,34 @@ export const SeatBookingPage: React.FC = () => {
 
         {/* POV Simulator Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
+          {/* 2 Screen Types: 3D Movies vs Regular Screening */}
+          <div className="inline-flex rounded-xl bg-zinc-900 border border-zinc-800 p-1">
+            <button
+              type="button"
+              onClick={() => setScreenType('3d')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                screenType === '3d' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-300 hover:text-white'
+              }`}
+            >
+              <Glasses className="w-3.5 h-3.5" /> 3D Screen
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreenType('regular')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                screenType === 'regular' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-300 hover:text-white'
+              }`}
+            >
+              <Monitor className="w-3.5 h-3.5" /> Regular 2D
+            </button>
+          </div>
+
           <div className="inline-flex rounded-xl bg-white/5 border border-white/10 p-1">
             <button
               type="button"
               onClick={() => setLightsOn(false)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                !lightsOn ? 'bg-[#E11D48] text-white shadow' : 'text-slate-300 hover:text-white'
+                !lightsOn ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-300 hover:text-white'
               }`}
             >
               <Film className="w-3.5 h-3.5" /> Trailer Playing
@@ -212,7 +239,7 @@ export const SeatBookingPage: React.FC = () => {
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-400 px-1">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#E11D48]" />
+              <Eye className="w-3.5 h-3.5 text-zinc-300" />
               Hover or tap any seat to preview its 3D theater perspective
             </span>
             <span>{selectedSeats.length}/6 selected</span>
@@ -223,6 +250,7 @@ export const SeatBookingPage: React.FC = () => {
             soldSeats={soldSeats}
             selectedSeats={selectedSeats}
             activePovSeat={activePovSeat}
+            screenType={screenType}
             compareMode={compareMode}
             compareSeatIds={compareSeatIds}
             onSeatClick={handleSeatClick}
@@ -262,12 +290,31 @@ export const SeatBookingPage: React.FC = () => {
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
-                <SeatView3D seat={compareSeatA} movie={movie} lightsOn={lightsOn} label="Seat A" compact />
-                <SeatView3D seat={compareSeatB} movie={movie} lightsOn={lightsOn} label="Seat B" compact />
+                <SeatView3D
+                  seat={compareSeatA}
+                  movie={movie}
+                  lightsOn={lightsOn}
+                  screenType={screenType}
+                  label="Seat A"
+                  compact
+                />
+                <SeatView3D
+                  seat={compareSeatB}
+                  movie={movie}
+                  lightsOn={lightsOn}
+                  screenType={screenType}
+                  label="Seat B"
+                  compact
+                />
               </div>
             </div>
           ) : (
-            <SeatView3D seat={activePovSeat} movie={movie} lightsOn={lightsOn} />
+            <SeatView3D
+              seat={activePovSeat}
+              movie={movie}
+              lightsOn={lightsOn}
+              screenType={screenType}
+            />
           )}
 
           {/* Quick Seat Comparison Presets */}
@@ -303,18 +350,18 @@ export const SeatBookingPage: React.FC = () => {
       </div>
 
       {/* Sticky Bottom Checkout Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 border-t border-white/15 bg-[#0B0F19]/95 backdrop-blur-xl">
+      <div className="fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800 bg-[#09090B]/95 backdrop-blur-xl">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs text-slate-400">Selected Seats:</span>
+            <span className="text-xs text-zinc-400">Selected Seats:</span>
             {selectedSeats.length === 0 ? (
-              <span className="text-xs font-medium text-slate-500">Tap seats on the map to select (up to 6)</span>
+              <span className="text-xs font-medium text-zinc-500">Tap seats on the map to select (up to 6)</span>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {selectedSeats.map((s) => (
                   <span
                     key={s.id}
-                    className="px-2.5 py-0.5 rounded-lg bg-[#E11D48]/20 border border-[#E11D48]/40 text-xs font-bold text-rose-200"
+                    className="px-2.5 py-0.5 rounded-lg bg-zinc-800 border border-zinc-600 text-xs font-bold text-zinc-100"
                   >
                     {s.id}
                   </span>
@@ -325,14 +372,14 @@ export const SeatBookingPage: React.FC = () => {
 
           <div className="flex items-center justify-between sm:justify-end gap-4">
             <div className="text-right">
-              <div className="text-[11px] text-slate-400">Tickets Subtotal</div>
+              <div className="text-[11px] text-zinc-400">Tickets Subtotal</div>
               <div className="font-display text-xl font-bold text-white">₹{ticketSubtotal}</div>
             </div>
             <button
               type="button"
               disabled={selectedSeats.length === 0}
               onClick={handleProceed}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E11D48] hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-[#E11D48]/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-100 hover:bg-white disabled:bg-zinc-900 disabled:text-zinc-600 disabled:cursor-not-allowed text-zinc-950 font-semibold text-sm shadow-lg transition-all"
             >
               <Ticket className="w-4 h-4" />
               Proceed to Checkout

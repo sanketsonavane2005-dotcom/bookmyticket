@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Sparkles, Eye, Search, Ticket } from 'lucide-react';
+import { Eye, Search, Ticket, Play } from 'lucide-react';
 import { MOVIES } from '../data/movies';
-import { City, Genre } from '../types';
+import { City, Genre, Movie } from '../types';
 import { MoviePoster } from '../components/MoviePoster';
+import { TrailerModal } from '../components/TrailerModal';
 
 interface HomePageProps {
   city: City;
@@ -15,6 +16,7 @@ const GENRES: ('All' | Genre)[] = ['All', 'Action', 'Sci-Fi', 'Thriller', 'Drama
 
 export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchChange }) => {
   const [selectedGenre, setSelectedGenre] = useState<'All' | Genre>('All');
+  const [trailerMovie, setTrailerMovie] = useState<Movie | null>(null);
 
   const filteredMovies = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -35,33 +37,40 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
       {/* Hero Spotlight */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#131B2E] via-[#0E1322] to-[#0B0F19] p-6 sm:p-10 shadow-2xl">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#E11D48]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-6 sm:p-10 shadow-2xl">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/[0.04] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-zinc-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E11D48]/15 border border-[#E11D48]/35 text-xs font-semibold text-rose-300">
-              <Eye className="w-3.5 h-3.5 text-[#E11D48]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800/80 border border-zinc-700 text-xs font-semibold text-zinc-200">
+              <Eye className="w-3.5 h-3.5 text-zinc-300" />
               Interactive &ldquo;View From Your Seat&rdquo; POV Engine
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-              Preview Your Exact <span className="text-[#E11D48]">Theater View</span> Before You Book.
+              Preview Your Exact <span className="text-zinc-400">Theater View</span> Before You Book.
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
               Hover or tap any seat in our auditorium map to experience real-time 3D perspective, screen tilt,
               viewing score, and side-by-side seat comparison.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to={`/movie/${featured.id}`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E11D48] hover:bg-rose-500 text-white font-semibold text-sm shadow-lg shadow-[#E11D48]/30 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm shadow-lg shadow-black/40 transition-all"
               >
                 <Ticket className="w-4 h-4" />
                 Book {featured.title}
               </Link>
-              <span className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <button
+                type="button"
+                onClick={() => setTrailerMovie(featured)}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-semibold text-sm transition-all"
+              >
+                <Play className="w-4 h-4 fill-zinc-100" />
+                Watch Trailer
+              </button>
+              <span className="text-xs text-slate-400">
                 Now showing in {city} • IMAX &amp; Dolby Atmos
               </span>
             </div>
@@ -76,9 +85,9 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
                   98% Optimal View
                 </span>
               </div>
-              <div className="relative h-36 rounded-xl bg-gradient-to-b from-slate-900 to-[#06080F] border border-white/10 flex items-center justify-center overflow-hidden">
-                <div className="w-4/5 h-20 rounded-md bg-gradient-to-r from-[#E11D48]/40 via-amber-500/30 to-indigo-500/40 border border-white/25 shadow-[0_0_35px_rgba(225,29,72,0.35)] flex items-center justify-center">
-                  <span className="font-display text-xs tracking-[0.25em] text-white/90 uppercase">
+              <div className="relative h-36 rounded-xl bg-gradient-to-b from-zinc-900 to-black border border-zinc-800 flex items-center justify-center overflow-hidden">
+                <div className="w-4/5 h-20 rounded-md bg-gradient-to-r from-zinc-800 via-zinc-700 to-zinc-800 border border-zinc-500/40 shadow-[0_0_35px_rgba(255,255,255,0.12)] flex items-center justify-center">
+                  <span className="font-display text-xs tracking-[0.25em] text-zinc-100 uppercase">
                     CURVED IMAX SCREEN
                   </span>
                 </div>
@@ -105,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search movies, genres, formats..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#E11D48]"
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
         />
       </div>
 
@@ -114,7 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-bold text-white">
-              Now Showing in <span className="text-[#E11D48]">{city}</span>
+              Now Showing in <span className="text-zinc-400">{city}</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               {filteredMovies.length} {filteredMovies.length === 1 ? 'movie' : 'movies'} available
@@ -131,8 +140,8 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
                   onClick={() => setSelectedGenre(genre)}
                   className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
                     active
-                      ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-md shadow-[#E11D48]/25'
-                      : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/25 hover:bg-white/10'
+                      ? 'bg-zinc-100 text-zinc-950 border-white shadow-md'
+                      : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800'
                   }`}
                 >
                   {genre}
@@ -161,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
             {filteredMovies.map((movie) => (
               <article
                 key={movie.id}
-                className="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-[#E11D48]/50 backdrop-blur-md transition-all duration-300 flex flex-col shadow-lg hover:shadow-[#E11D48]/10"
+                className="group rounded-2xl overflow-hidden bg-zinc-900/60 border border-zinc-800 hover:border-zinc-500 backdrop-blur-md transition-all duration-300 flex flex-col shadow-lg"
               >
                 <Link to={`/movie/${movie.id}`} className="block relative aspect-[16/11] overflow-hidden">
                   <MoviePoster
@@ -173,10 +182,9 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                        <Star className="w-3.5 h-3.5 fill-amber-400" />
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-200">
                         <span>{movie.rating}/10</span>
-                        <span className="text-slate-500 font-normal">({movie.votes} votes)</span>
+                        <span className="text-zinc-500 font-normal">({movie.votes} votes)</span>
                       </div>
                       <span className="text-xs text-slate-400">{movie.duration}</span>
                     </div>
@@ -196,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
                       {movie.formats.map((f) => (
                         <span
                           key={f}
-                          className="px-2 py-0.5 rounded bg-[#E11D48]/10 border border-[#E11D48]/25 text-[10px] font-semibold text-rose-300"
+                          className="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-[10px] font-semibold text-zinc-200"
                         >
                           {f}
                         </span>
@@ -207,18 +215,33 @@ export const HomePage: React.FC<HomePageProps> = ({ city, searchQuery, onSearchC
                     </div>
                   </div>
 
-                  <Link
-                    to={`/movie/${movie.id}`}
-                    className="w-full py-2.5 rounded-xl bg-[#E11D48] hover:bg-rose-500 text-white text-sm font-semibold text-center transition-colors shadow-md shadow-[#E11D48]/20"
-                  >
-                    Book Tickets
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={`/movie/${movie.id}`}
+                      className="flex-1 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-semibold text-center transition-colors shadow-md"
+                    >
+                      Book Tickets
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setTrailerMovie(movie)}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-sm font-semibold transition-colors"
+                      title={`Watch ${movie.title} Trailer`}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-zinc-100" />
+                      Trailer
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         )}
       </section>
+
+      {trailerMovie && (
+        <TrailerModal movie={trailerMovie} onClose={() => setTrailerMovie(null)} />
+      )}
     </main>
   );
 };
