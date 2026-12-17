@@ -1,5 +1,5 @@
 import React from 'react';
-import { SeatCoordinate } from '../types';
+import { ScreenType, SeatCoordinate } from '../types';
 import { COLS_PER_ROW, ROWS, getTierForRow } from '../utils/seatMath';
 
 interface SeatMapProps {
@@ -7,6 +7,7 @@ interface SeatMapProps {
   soldSeats: Set<string>;
   selectedSeats: SeatCoordinate[];
   activePovSeat: SeatCoordinate;
+  screenType: ScreenType;
   compareMode: boolean;
   compareSeatIds: [string, string];
   onSeatClick: (seat: SeatCoordinate) => void;
@@ -18,6 +19,7 @@ export const SeatMap: React.FC<SeatMapProps> = ({
   soldSeats,
   selectedSeats,
   activePovSeat,
+  screenType,
   compareMode,
   compareSeatIds,
   onSeatClick,
@@ -34,11 +36,15 @@ export const SeatMap: React.FC<SeatMapProps> = ({
 
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6 space-y-5">
-      {/* Curved Screen Indicator */}
+      {/* Screen Indicator (Curved 3D vs Flat Regular 2D) */}
       <div className="flex flex-col items-center space-y-2 pb-2">
-        <div className="w-4/5 max-w-md h-3 rounded-t-[100%] border-t-4 border-[#E11D48] shadow-[0_-8px_24px_rgba(225,29,72,0.55)]" />
-        <span className="text-[10px] font-semibold tracking-[0.35em] text-slate-400 uppercase">
-          All Eyes This Way Please • Curved Screen
+        {screenType === '3d' ? (
+          <div className="w-4/5 max-w-md h-3.5 rounded-t-[100%] border-t-4 border-sky-300/90 shadow-[0_-8px_24px_rgba(125,211,252,0.28)] transition-all" />
+        ) : (
+          <div className="w-3/4 max-w-sm h-1.5 rounded-full bg-zinc-300 shadow-[0_0_16px_rgba(255,255,255,0.2)] transition-all" />
+        )}
+        <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+          {screenType === '3d' ? 'Curved 3D Silver Screen • All Eyes This Way' : 'Regular 2D Flat Screen • All Eyes This Way'}
         </span>
       </div>
 
@@ -52,10 +58,10 @@ export const SeatMap: React.FC<SeatMapProps> = ({
               <React.Fragment key={row}>
                 {showTierHeader && (
                   <div className="flex items-center justify-between pt-3 pb-1 px-1 border-b border-white/5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">
                       {tierInfo.label}
                     </span>
-                    <span className="text-[11px] font-bold text-[#E11D48]">₹{tierInfo.price}</span>
+                    <span className="text-[11px] font-bold text-zinc-100">₹{tierInfo.price}</span>
                   </div>
                 )}
 
@@ -83,16 +89,16 @@ export const SeatMap: React.FC<SeatMapProps> = ({
                         onMouseEnter={() => onSeatHover(seat)}
                         title={`Row ${seat.row}, Seat ${seat.col} • ₹${seat.price}${isSold ? ' (Sold)' : ''}`}
                         className={`relative ${aisleGap} ${
-                          isVip ? 'w-7 h-7 sm:w-8 sm:h-7 rounded-t-lg rounded-b-sm' : 'w-6 h-6 sm:w-7 sm:h-6 rounded-t-md rounded-b-sm'
-                        } text-[10px] font-semibold transition-all duration-150 flex items-center justify-center border ${
+                          isVip ? 'w-7 h-7 sm:w-8 sm:h-7 rounded-t-xl rounded-b-md' : 'w-6 h-6 sm:w-7 sm:h-6 rounded-t-lg rounded-b-md'
+                        } text-[10px] font-semibold transition-all duration-150 flex items-center justify-center border-t-2 border-x border-b-2 ${
                           isSold
-                            ? 'bg-slate-800/70 border-slate-700/60 text-slate-600 cursor-not-allowed'
+                            ? 'bg-zinc-950 border-zinc-900 text-zinc-700 cursor-not-allowed shadow-inner'
                             : isSelected
-                            ? 'bg-[#E11D48] border-rose-300 text-white shadow-md shadow-[#E11D48]/40 scale-105'
+                            ? 'bg-gradient-to-b from-white to-zinc-300 border-white text-zinc-950 shadow-[0_4px_12px_rgba(255,255,255,0.28),inset_0_-2px_4px_rgba(0,0,0,0.2)] scale-105'
                             : isVip
-                            ? 'bg-amber-500/10 border-amber-400/50 text-amber-200 hover:bg-amber-500/25 hover:scale-110'
-                            : 'bg-emerald-500/10 border-emerald-500/45 text-emerald-200 hover:bg-emerald-500/25 hover:scale-110'
-                        } ${isPovActive && !isSold ? 'ring-2 ring-sky-400 ring-offset-1 ring-offset-[#0B0F19]' : ''}`}
+                            ? 'bg-gradient-to-b from-zinc-700 to-zinc-900 border-zinc-500 text-zinc-100 shadow-[0_3px_6px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:from-zinc-600 hover:to-zinc-800 hover:scale-110'
+                            : 'bg-gradient-to-b from-zinc-800 to-zinc-950 border-zinc-700 text-zinc-300 shadow-[0_3px_5px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.12)] hover:from-zinc-700 hover:to-zinc-900 hover:border-zinc-500 hover:scale-110'
+                        } ${isPovActive && !isSold ? 'ring-2 ring-white ring-offset-1 ring-offset-[#09090B]' : ''}`}
                       >
                         {seat.col}
                         {(isCompareA || isCompareB) && (
@@ -115,25 +121,25 @@ export const SeatMap: React.FC<SeatMapProps> = ({
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-white/10 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-zinc-800 text-[11px] text-zinc-300">
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-emerald-500/15 border border-emerald-500/50 inline-block" />
+          <span className="w-4 h-4 rounded bg-zinc-900 border border-zinc-700 inline-block" />
           Available
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-amber-500/15 border border-amber-400/50 inline-block" />
+          <span className="w-4 h-4 rounded bg-zinc-800 border border-zinc-500 inline-block" />
           VIP Recliner
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-[#E11D48] border border-rose-300 inline-block" />
+          <span className="w-4 h-4 rounded bg-zinc-100 border border-white inline-block" />
           Selected
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-slate-800 border border-slate-700 inline-block" />
+          <span className="w-4 h-4 rounded bg-zinc-950 border border-zinc-900 inline-block" />
           Sold
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded ring-2 ring-sky-400 inline-block" />
+          <span className="w-4 h-4 rounded ring-2 ring-white inline-block" />
           Active POV
         </span>
       </div>

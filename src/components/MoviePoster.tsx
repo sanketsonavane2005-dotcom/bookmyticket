@@ -144,14 +144,14 @@ export const MoviePoster: React.FC<MoviePosterProps> = ({ movie, className = '',
             <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-semibold tracking-wider uppercase text-slate-200">
               {movie.certificate}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#E11D48]/90 text-[10px] font-bold tracking-wider uppercase text-white shadow">
+            <span className="px-2 py-0.5 rounded bg-zinc-900/90 border border-zinc-600 text-[10px] font-bold tracking-wider uppercase text-zinc-100 shadow">
               {movie.formats[0]}
             </span>
           </div>
 
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-slate-300/80 mb-1 font-medium">
-              CineVista Original
+              BookMyTicket Original
             </p>
             <h3 className="font-display text-xl sm:text-2xl font-bold leading-tight text-white drop-shadow-md">
               {movie.title}
