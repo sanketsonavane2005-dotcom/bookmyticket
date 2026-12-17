@@ -2,7 +2,9 @@ export type City = 'Mumbai' | 'Pune' | 'Bengaluru' | 'Delhi';
 
 export type Genre = 'Action' | 'Sci-Fi' | 'Thriller' | 'Drama';
 
-export type FormatBadge = 'IMAX 2D' | 'Dolby Atmos' | '4DX' | '2D';
+export type FormatBadge = 'IMAX 3D' | 'RealD 3D' | 'IMAX 2D' | 'Dolby Atmos' | '4DX' | '2D';
+
+export type ScreenType = 'regular' | '3d';
 
 export interface CastMember {
   name: string;
