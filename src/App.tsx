@@ -27,7 +27,7 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
         <Navbar
           city={city}
           onCityChange={handleCityChange}
